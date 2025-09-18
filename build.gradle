@@ -1,0 +1,30 @@
+plugins {
+    id "java"
+    id "org.jetbrains.kotlin.jvm" version "2.0.21"
+}
+
+group = 'com.betr'
+version = '0.1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    google()
+    maven {
+        url = uri("https://repo.powbot.org/releases")
+    }
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    implementation('org.powbot:client-sdk:3+')
+    implementation('org.powbot:client-sdk-loader:3+')
+    implementation('com.google.guava:guava:31.1-jre')
+    implementation('com.fasterxml.jackson.core:jackson-core:2.13.0')
+    implementation files('libs/client-sdk.jar')
+    implementation files('libs/client-sdk-loader.jar')
+}
+
+test {
+    useJUnitPlatform()
+}
